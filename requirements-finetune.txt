@@ -1,0 +1,10 @@
+# 🖥️ Google Colab (T4) / Kaggle only — QLoRA training. torch is preinstalled there.
+transformers>=4.45
+peft>=0.12
+trl>=0.11
+bitsandbytes>=0.45
+accelerate>=0.34
+datasets>=2.20
+pyyaml>=6.0
+pandas>=2.2
+matplotlib>=3.8

@@ -1,0 +1,12 @@
+# Prompt configurations compared in experiment E4.
+active: B_structured
+
+configs:
+  A_baseline:
+    file: A_baseline.md
+    description: Short instruction, facts appended as plain text, no explicit citation rules.
+  B_structured:
+    file: B_structured.md
+    description: >
+      Role + strict JSON schema + numbered sources + rules (never change numbers, cite every tip,
+      say "not in sources" when unknown) + one short format example.

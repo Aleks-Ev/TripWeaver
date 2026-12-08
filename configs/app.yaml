@@ -1,0 +1,69 @@
+# TripWeaver — application config. All tunables live in configs/*.yaml (no magic numbers in code).
+
+seed: 42
+
+destination:
+  country: Japan
+  local_currency: JPY
+  timezone: Asia/Tokyo
+  # Coordinates are city-centre points used for Open-Meteo requests.
+  cities:
+    - name: Tokyo
+      latitude: 35.6762
+      longitude: 139.6503
+      enabled: true
+    - name: Kyoto
+      latitude: 35.0116
+      longitude: 135.7681
+      enabled: true
+    - name: Osaka          # optional 3rd city
+      latitude: 34.6937
+      longitude: 135.5023
+      enabled: false
+
+currencies:
+  base: JPY                         # currency of DB prices (seed data); costs are summed in this one
+  display_options: [EUR, USD, GBP, JPY, TRY]
+  default_display: EUR
+
+paths:
+  # Relative to the project root. If env TRIPWEAVER_DATA_DIR is set, data/ and models/ are
+  # resolved under it instead (useful for non-ASCII / OneDrive paths).
+  raw_docs: data/raw_docs
+  processed: data/processed
+  seed: data/seed
+  db: data/db/tripweaver.sqlite
+  api_cache: data/cache/api_cache.sqlite
+  index: data/index
+  models: models
+  results: results
+
+apis:
+  timeout_s: 10
+  retries: 2
+  open_meteo:
+    forecast_url: https://api.open-meteo.com/v1/forecast
+    archive_url: https://archive-api.open-meteo.com/v1/archive
+    forecast_horizon_days: 16       # beyond this → historical_reference, never a "forecast"
+    cache_ttl_hours: 3
+    rain_probability_threshold_pct: 50   # above this a day is treated as rainy (indoor first)
+  frankfurter:
+    url: https://api.frankfurter.app
+    cache_ttl_hours: 12
+
+planner:
+  activities_per_day_min: 2
+  activities_per_day_max: 4
+  # Per-person daily estimates in base currency; always shown as estimates in the output.
+  food_estimate_per_person_per_day: 4000
+  transport_estimate_per_person_per_day: 1200
+
+generator:
+  mode: base                        # base | finetuned
+  base_model: Qwen/Qwen2.5-1.5B-Instruct
+  fallback_model: Qwen/Qwen2.5-0.5B-Instruct
+  adapter_path: finetune/outputs/adapter
+  load_in_4bit: true                # needs bitsandbytes + CUDA; falls back to CPU fp32 otherwise
+  max_new_tokens: 1536
+  temperature: 0.2
+  top_p: 0.9

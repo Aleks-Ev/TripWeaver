@@ -1,0 +1,23 @@
+# Local app + eval. Install torch (CUDA build) FIRST:
+#   pip install torch --index-url https://download.pytorch.org/whl/cu126
+# then:
+#   pip install -e ".[gpu,dev]"
+# This file mirrors pyproject.toml for people who prefer `pip install -r requirements.txt`.
+pydantic>=2.7
+pyyaml>=6.0
+python-dotenv>=1.0
+httpx>=0.27
+pandas>=2.2
+matplotlib>=3.8
+pymupdf>=1.24
+python-docx>=1.1
+sentence-transformers>=3.0
+faiss-cpu>=1.8
+rank-bm25>=0.2.2
+transformers>=4.45
+accelerate>=0.34
+peft>=0.12
+streamlit>=1.38
+bitsandbytes>=0.45
+pytest>=8.0
+-e .

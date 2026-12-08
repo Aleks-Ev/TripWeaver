@@ -1,0 +1,44 @@
+[build-system]
+requires = ["setuptools>=68", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "tripweaver"
+version = "0.1.0"
+description = "Generative-AI travel assistant: RAG + SQLite + live APIs + QLoRA fine-tuned Qwen2.5"
+readme = "README.md"
+requires-python = ">=3.11,<3.14"
+# torch is NOT listed here on purpose: install the CUDA build first (see README, Setup),
+# otherwise pip pulls the CPU-only wheel on Windows.
+dependencies = [
+    "pydantic>=2.7",
+    "pyyaml>=6.0",
+    "python-dotenv>=1.0",
+    "httpx>=0.27",
+    "pandas>=2.2",
+    "matplotlib>=3.8",
+    "pymupdf>=1.24",
+    "python-docx>=1.1",
+    "sentence-transformers>=3.0",
+    "faiss-cpu>=1.8",
+    "rank-bm25>=0.2.2",
+    "transformers>=4.45",
+    "accelerate>=0.34",
+    "peft>=0.12",
+    "streamlit>=1.38",
+]
+
+[project.optional-dependencies]
+# Local 4-bit inference of the generator on the 4 GB GPU.
+gpu = ["bitsandbytes>=0.45"]
+dev = ["pytest>=8.0"]
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.setuptools.package-data]
+tripweaver = ["db/*.sql", "generation/prompts/*.txt", "generation/prompts/*.md"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-q"

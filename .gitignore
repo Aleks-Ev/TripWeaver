@@ -1,0 +1,48 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.pytest_cache/
+.venv/
+venv/
+build/
+dist/
+
+# Secrets
+.env
+
+# Large / generated artifacts (never commit)
+data/raw_docs/*
+!data/raw_docs/.gitkeep
+data/processed/*
+!data/processed/.gitkeep
+data/db/*
+!data/db/.gitkeep
+data/index/*
+!data/index/.gitkeep
+data/cache/*
+!data/cache/.gitkeep
+models/
+finetune/outputs/*
+!finetune/outputs/.gitkeep
+*.safetensors
+*.bin
+*.gguf
+*.faiss
+
+# Results: keep small text outputs, ignore heavy files
+results/**/*.npy
+results/**/*.pt
+
+# IDE / OS
+.vscode/
+.idea/
+Thumbs.db
+desktop.ini
+.DS_Store
+
+# Personal working files (not part of the deliverable)
+CLAUDE.md
+GUIDE_RU.md
+заметки.txt
+*doemesaj.PDF

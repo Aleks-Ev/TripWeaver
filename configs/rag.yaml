@@ -1,0 +1,43 @@
+# Retrieval config. The final system must use the chunking strategy that WON experiment E1;
+# update `chunking.active` after E1 and record the decision in CLAUDE.md.
+
+chunking:
+  active: section_aware             # recursive_fixed | section_aware  (set from E1 result)
+  recursive_fixed:
+    chunk_size: 800                 # characters
+    overlap: 150
+    separators: ["\n\n", "\n", ". ", " "]
+  section_aware:
+    max_chunk_size: 1200
+    min_chunk_size: 200             # shorter sections are merged with the next one
+    overlap: 100
+  parent_document:
+    child_size: 300
+    child_overlap: 50
+    parent_size: 1500
+
+embeddings:
+  model: BAAI/bge-base-en-v1.5
+  alternative: intfloat/multilingual-e5-base
+  batch_size: 32
+  normalize: true
+  query_instruction: "Represent this sentence for searching relevant passages: "
+  device: auto                      # auto | cpu | cuda
+
+retrieval:
+  mode: hybrid                      # dense | bm25 | hybrid
+  top_k_dense: 20
+  top_k_bm25: 20
+  rrf_k: 60
+  top_k_final: 5
+  use_parent_document: true
+  query_rewrite:
+    enabled: false                  # optional 3rd technique (LLM rewrite)
+    max_queries: 3
+
+reranker:
+  enabled: true
+  model: BAAI/bge-reranker-base
+  top_n_in: 20
+  top_n_out: 5
+  batch_size: 16
