@@ -1,0 +1,142 @@
+{
+  "run_at": "2026-12-09T01:38:53",
+  "weather": [
+    {
+      "date": "2026-12-09",
+      "city": "Tokyo",
+      "status": "forecast",
+      "t_min_c": 8.0,
+      "t_max_c": 12.0,
+      "precip_probability_pct": 98.0,
+      "precip_mm": 3.7,
+      "weather_code": 53,
+      "summary": "Drizzle",
+      "outdoor_suitable": false,
+      "source": "API:open-meteo",
+      "fetched_at": "2026-12-08T22:38:53.772344Z",
+      "reference_date": null
+    },
+    {
+      "date": "2026-12-12",
+      "city": "Tokyo",
+      "status": "forecast",
+      "t_min_c": 9.3,
+      "t_max_c": 13.2,
+      "precip_probability_pct": 12.0,
+      "precip_mm": 0.0,
+      "weather_code": 3,
+      "summary": "Overcast",
+      "outdoor_suitable": true,
+      "source": "API:open-meteo",
+      "fetched_at": "2026-12-08T22:38:53.772344Z",
+      "reference_date": null
+    },
+    {
+      "date": "2027-02-07",
+      "city": "Tokyo",
+      "status": "historical_reference",
+      "t_min_c": 0.3,
+      "t_max_c": 5.9,
+      "precip_probability_pct": null,
+      "precip_mm": 3.9,
+      "weather_code": 73,
+      "summary": "Snow (observed on 2026-02-07, not a forecast)",
+      "outdoor_suitable": false,
+      "source": "API:open-meteo",
+      "fetched_at": "2026-12-08T22:38:54.393696Z",
+      "reference_date": "2026-02-07"
+    },
+    {
+      "date": "2026-12-09",
+      "city": "Kyoto",
+      "status": "forecast",
+      "t_min_c": 10.0,
+      "t_max_c": 13.7,
+      "precip_probability_pct": 29.0,
+      "precip_mm": 0.0,
+      "weather_code": 3,
+      "summary": "Overcast",
+      "outdoor_suitable": true,
+      "source": "API:open-meteo",
+      "fetched_at": "2026-12-08T22:38:55.004285Z",
+      "reference_date": null
+    },
+    {
+      "date": "2026-12-12",
+      "city": "Kyoto",
+      "status": "forecast",
+      "t_min_c": 6.0,
+      "t_max_c": 16.1,
+      "precip_probability_pct": 4.0,
+      "precip_mm": 0.0,
+      "weather_code": 3,
+      "summary": "Overcast",
+      "outdoor_suitable": true,
+      "source": "API:open-meteo",
+      "fetched_at": "2026-12-08T22:38:55.004285Z",
+      "reference_date": null
+    },
+    {
+      "date": "2027-02-07",
+      "city": "Kyoto",
+      "status": "historical_reference",
+      "t_min_c": 1.8,
+      "t_max_c": 7.2,
+      "precip_probability_pct": null,
+      "precip_mm": 0.1,
+      "weather_code": 51,
+      "summary": "Drizzle (observed on 2026-02-07, not a forecast)",
+      "outdoor_suitable": true,
+      "source": "API:open-meteo",
+      "fetched_at": "2026-12-08T22:38:55.587831Z",
+      "reference_date": "2026-02-07"
+    }
+  ],
+  "fx": [
+    {
+      "from": "JPY",
+      "to": "EUR",
+      "rate": 0.0057389,
+      "rate_date": "2026-12-08",
+      "source": "frankfurter",
+      "status": "live",
+      "fetched_at": "2026-12-08T22:38:56.316942Z"
+    },
+    {
+      "from": "JPY",
+      "to": "USD",
+      "rate": 0.0062244,
+      "rate_date": "2026-12-08",
+      "source": "frankfurter",
+      "status": "live",
+      "fetched_at": "2026-12-08T22:38:56.316942Z"
+    },
+    {
+      "from": "JPY",
+      "to": "GBP",
+      "rate": 0.0047914,
+      "rate_date": "2026-12-08",
+      "source": "frankfurter",
+      "status": "live",
+      "fetched_at": "2026-12-08T22:38:56.316942Z"
+    },
+    {
+      "from": "JPY",
+      "to": "JPY",
+      "rate": 1.0,
+      "rate_date": null,
+      "source": "identity",
+      "status": "identity",
+      "fetched_at": null
+    },
+    {
+      "from": "JPY",
+      "to": "TRY",
+      "rate": 0.31767,
+      "rate_date": "2026-12-08",
+      "source": "frankfurter",
+      "status": "live",
+      "fetched_at": "2026-12-08T22:38:56.316942Z"
+    }
+  ]
+}
