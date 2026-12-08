@@ -47,6 +47,7 @@ apis:
     forecast_horizon_days: 16       # beyond this → historical_reference, never a "forecast"
     cache_ttl_hours: 3
     rain_probability_threshold_pct: 50   # above this a day is treated as rainy (indoor first)
+    rain_mm_threshold: 2.0               # daily precipitation (mm) above this = rainy (archive has no probability)
   frankfurter:
     url: https://api.frankfurter.app
     cache_ttl_hours: 12
